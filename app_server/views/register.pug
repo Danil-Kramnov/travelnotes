@@ -11,6 +11,8 @@ block content
           .logo.mb-3
             .col-md-12.text-center
               h1 Sign up
+          if error
+            .alert.alert-danger= error
           form(action='/register', method='POST', name='registration')
             .form-group
               label(for='name') Name

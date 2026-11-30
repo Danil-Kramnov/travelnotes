@@ -9,6 +9,8 @@ block content
           .logo.mb-3
             .col-md-12.text-center
               h1 Login
+          if error
+            .alert.alert-danger= error
           form(action='/login', method='POST', name='login')
             .form-group
               label(for='email') Email address
