@@ -5,6 +5,10 @@ const ctrlLogin = require('../controllers/loginController');
 const ctrlDashboard = require('../controllers/dashboardController'); 
 const passport = require('passport');
 
+const ctrlAbout = require('../controllers/aboutController');
+
+router.get('/about', ctrlAbout.index);
+
 // only let logged-in users through
 const isLoggedIn = (req, res, next) => {
   if (req.isAuthenticated()) return next();
