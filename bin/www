@@ -88,3 +88,21 @@ function onListening() {
     : 'port ' + addr.port;
   debug('Listening on ' + bind);
 }
+
+// runs only when the self-signed cert files exist locally
+var fs = require('fs');
+var https = require('https');
+var path = require('path');
+
+var keyPath = path.join(__dirname, '..', 'sslcert', 'key.pem');
+var certPath = path.join(__dirname, '..', 'sslcert', 'cert.pem');
+
+if (fs.existsSync(keyPath) && fs.existsSync(certPath)) {
+  var credentials = {
+    key: fs.readFileSync(keyPath, 'utf8'),
+    cert: fs.readFileSync(certPath, 'utf8')
+  };
+  https.createServer(credentials, app).listen(3443, function () {
+    console.log('HTTPS server running on https://localhost:3443');
+  });
+}
