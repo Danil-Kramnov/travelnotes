@@ -1,0 +1,20 @@
+<div class="container mt-4">
+  <div class="card">
+    <div class="card-body">
+      <h2>{{ title }}</h2>
+      <p class="lead">{{ description }}</p>
+
+      <h5>Features</h5>
+      <ul>
+        @for (feature of features; track feature) {
+          <li>{{ feature }}</li>
+        }
+      </ul>
+
+      <h5>Built with</h5>
+      @for (item of stack; track item) {
+        <span class="badge badge-pill badge-primary mr-1">{{ item }}</span>
+      }
+    </div>
+  </div>
+</div>
